@@ -1,7 +1,7 @@
 <?php
 
 // Information de connexion à la bdd
-$host = "localhost"; // sans le port quand on est sur windows
+$host = "localhost";
 $dbname = "php_cours";
 $username = "root";
 $password = "";
