@@ -1,20 +1,21 @@
 <?php
 
-require 'config.php';
-
 session_start();
-
+require 'config.php';
+//$_SESSION["newsession"]=$value;
 
 // Récupération des données, envoi dans messages.txt, session de confirmation
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nom = trim($_POST["nom"] ?? "");
-    $email = trim($_POST["prenom"] ?? "");
-    $message = trim($_POST["date_naissance"] ?? "");
+    $prenom = trim($_POST["prenom"] ?? "");
+    $date_naissance = trim($_POST["date_naissance"] ?? "");
 
-    if (!empty($nom) && !empty($email) && !empty($message)) {
-        $ligne = "nom: $nom | prenom: $email | date_naissance: $message";
-        // Ici ajouter
+    if (!empty($nom) && !empty($prenom) && !empty($date_naissance)) {
+        $stmt = $pdo->prepare("INSERT INTO auteur (nom, prenom, date_naissance) VALUES (?, ?, ?)");
+        $stmt->execute([$nom, $prenom, $date_naissance]);
         $_SESSION["confirmation"] = "Votre ajout a bien été effectué !";
+        header("Location: index.php");
+        exit();
     } else {
         $erreur = "Veuillez remplir tous les champs correctement.";
     }
@@ -60,7 +61,7 @@ if (isset($erreur)) echo "<p>$erreur</p>";
     </a>
 
     <a href="index.php">
-        <button">Retourner à l'accueil</button>
+        <button>Retourner à l'accueil</button>
     </a>
 
 </body>

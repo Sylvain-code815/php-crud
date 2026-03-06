@@ -5,23 +5,23 @@
 <!--Sécuriser les requêtes avec des requêtes préparées.-->
 
 <?php
+
+session_start();
 // Importation du fichier de config
 require 'config.php';
 
 // Insertion de données avec une une requête préparée
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
-    $stmt = $pdo->prepare('INSERT INTO auteur (nom, prenom, date_naissance) VALUES(?, ?, ?)');
+    $stmt = $pdo->prepare("INSERT INTO auteur (nom, prenom, date_naissance) VALUES(?, ?, ?)");
     $stmt->execute([$_POST['nom'], $_POST['prenom'], $_POST['date_naissance']]); 
 }
 
 
     // Préparation de la requête
     $query = "SELECT * FROM auteur";
-
     // Exécution de la requête
     $stmt = $pdo->query($query);
-
     // Récupération des données (un tableau associatif)
     $auteur = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -71,7 +71,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <td>
                         <a href="delete.php?id=<?= $a['id_auteur']?>"
                         onclick="return confirm('Voulez-vous supprimer cet auteur ?');">
-                        >Supprimer</a>
+                        >Supprimer
+                        </a>
                     </td>
                 </tr>
     
@@ -89,7 +90,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <a href="AddBook.php">
         <button>Ajouter un truc</button>
     </a>
-    <!--          Faire un bouton pour supprimer je crois  -->
 
 </body>
 </html>
