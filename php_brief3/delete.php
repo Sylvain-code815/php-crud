@@ -8,7 +8,7 @@ if(!isset($_GET["id"])){
     exit();
 }
 
-$nouvelAuteur = new Auteur($nom, $prenom, $date_naissance);
+$nouvelAuteur = new Auteur($_GET["id"]);
 $nouvelAuteur->deleteAuteur();
 $_SESSION["confirmation"] = "La ligne a été supprimé avec succès !";
 

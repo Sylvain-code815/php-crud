@@ -10,6 +10,17 @@ class Auteur
     private $pdo;
     private $id_auteur ,$nom, $prenom, $date_naissance; // On les utilise via la bdd, pas besoin d'avoir accès, ils ne vont pas passer par la class auteur, il faut les appeler dans la class auteur
 
+    public static function withId($id)
+    {
+        $instance = new Auteur();
+    }
+
+    protected function loadById($id)
+    {
+        $result = $this->pdo->query("SELECT * FROM auteur WHERE id_auteur = $id");
+
+    }
+
     public function __construct($nom = null, $prenom = null, $date_naissance = null){
         // Retourne l'instance de la bdd
         $this->pdo = Database::getInstance()->getConnection();
