@@ -2,17 +2,17 @@
 
 require_once 'Auteur.php';
 
-// Insertion de données avec une une requête préparée
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+//// Insertion de données avec une une requête préparée
+//if ($_SERVER["REQUEST_METHOD"] == "POST") {
+//
+//    $stmt = $pdo->prepare("INSERT INTO auteur (nom, prenom, date_naissance) VALUES(?, ?, ?)");
+//    $stmt->execute([$_POST['nom'], $_POST['prenom'], $_POST['date_naissance']]);
+//}
 
-    $stmt = $pdo->prepare("INSERT INTO auteur (nom, prenom, date_naissance) VALUES(?, ?, ?)");
-    $stmt->execute([$_POST['nom'], $_POST['prenom'], $_POST['date_naissance']]);
-}
-
-$auteurObject = new Auteur("Laurent", "Sylvain", "18041998");
+echo PHP_VERSION;
 
 // Lister les auteurs
-$auteur = $auteurObject->getAuteur();
+$auteurs = Auteur::getAuteurs();
 
 ?>
 
@@ -28,7 +28,7 @@ $auteur = $auteurObject->getAuteur();
 <body>
 
 <?php
-if (!empty($auteur)):
+if (!empty($auteurs)):
     ?>
 
     <table>
@@ -44,19 +44,19 @@ if (!empty($auteur)):
         <tbody>
 
         <?php
-        foreach($auteur as $a):
+        foreach($auteurs as $auteur):
             ?>
 
             <tr>
-                <td><?= $a['id_auteur']?></td>
-                <td><?= $a['nom']?></td>
-                <td><?= $a['prenom']?></td>
-                <td><?= $a['date_naissance']?></td>
+                <td><?= $auteur->getId() ?></td>
+                <td><?= $auteur->getNom() ?></td>
+                <td><?= $auteur->getPrenom() ?></td>
+                <td><?= $auteur->getDateNaissance() ?></td>
                 <td>
-                    <a href="edit.php?id=<?= $a['id_auteur']?>">Modifier</a>
+                    <a href="edit.php?id=<?= $auteur->getId() ?>">Modifier</a>
                 </td>
                 <td>
-                    <a href="delete.php?id=<?= $a['id_auteur']?>"
+                    <a href="delete.php?id=<?= $auteur->getId() ?>"
                        onclick="return confirm('Voulez-vous supprimer cet auteur ?');">
                         >Supprimer
                     </a>

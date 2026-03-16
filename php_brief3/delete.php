@@ -8,8 +8,11 @@ if(!isset($_GET["id"])){
     exit();
 }
 
-$nouvelAuteur = new Auteur($_GET["id"]);
-$nouvelAuteur->deleteAuteur();
+//$nouvelAuteur = Auteur::withId($_GET["id"]);
+//$nouvelAuteur->deleteAuteur();
+$nouvelleAuteur = new Auteur();
+$nouvelleAuteur->setAuteurId($_GET["id"]);
+$nouvelleAuteur->deleteAuteur();
 $_SESSION["confirmation"] = "La ligne a été supprimé avec succès !";
 
 header('Location: index.php');
